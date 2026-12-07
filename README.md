@@ -10,13 +10,29 @@ Adds a small gold star next to search results when the site appears in [links.or
 - [OpenUserJS](#) — TBD after first publish
 - Direct raw: click [`serp-oriz-highlight.user.js`](./serp-oriz-highlight.user.js) with Tampermonkey / Violentmonkey / ScriptCat installed
 
+- Badge: [![Install](https://img.shields.io/badge/install-userscript-blue)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js)
+
+## Run and test
+
+There is no build step and no test suite. Install the script in a userscript manager and open a supported search page. Syntax check: `node --check serp-oriz-highlight.user.js`.
+
+## Configuration
+
+Constants at the top of the script: `DATA_URL`, `CACHE_KEY` (`oriz_links_cache_v1`), `CACHE_AGE_KEY`, `CACHE_TTL_MS` (24h), and palette colors. There is no settings UI.
+
+## Project layout
+
+- `serp-oriz-highlight.user.js` - the whole userscript (metadata block, data, adapters, UI, main loop).
+- `okf/` - knowledge bundle. Start at [`okf/index.md`](okf/index.md).
+- `LICENSE` - MIT.
+
 ## Supported search engines
 
 | Engine | URL pattern | Adapter |
 |---|---|---|
-| Google | `google.com/search*` + `google.co.in` | `div.g`, `div[data-hveid]` |
-| DuckDuckGo | `duckduckgo.com/*` | `article[data-testid=result]` |
-| Bing | `bing.com/search*` | `li.b_algo` |
+| Google | `www.google.com/search*`, `www.google.co.in/search*` | `div.g`, `div[data-hveid]` |
+| DuckDuckGo | `duckduckgo.com/*` | `article[data-testid="result"]`, `li[data-layout="organic"]` |
+| Bing | `www.bing.com/search*` | `li.b_algo` |
 
 Adding another engine is one entry in the `ADAPTERS` array — see the source. PRs welcome.
 
@@ -48,7 +64,3 @@ The JSON is a flat list produced by the [`chirag127/links-site`](https://github.
 ## License
 
 MIT — [`chirag127/userscripts`](https://github.com/chirag127/userscripts) monorepo license.
-
-## Install
-
-[![Install](https://img.shields.io/badge/install-userscript-blue)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js)
