@@ -6,9 +6,7 @@ Adds a small gold star next to search results when the site appears in [links.or
 
 ## Install
 
-- [Greasyfork](#) — TBD after first publish
-- [OpenUserJS](#) — TBD after first publish
-- Direct raw: click [`serp-oriz-highlight.user.js`](./serp-oriz-highlight.user.js) with Tampermonkey / Violentmonkey / ScriptCat installed
+- Direct raw: open [`serp-oriz-highlight.user.js` (raw)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js) with Tampermonkey / Violentmonkey / ScriptCat installed
 
 - Badge: [![Install](https://img.shields.io/badge/install-userscript-blue)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js)
 
@@ -38,9 +36,9 @@ Adding another engine is one entry in the `ADAPTERS` array — see the source. P
 
 ## Data source
 
-Fetches [`https://links.oriz.in/search-index.json`](https://links.oriz.in/search-index.json) once per 24h, caches in `GM_setValue`. On fetch failure, falls back to stale cache. Zero fetches on every SERP after first load.
+Fetches [`https://links.oriz.in/search-index.json`](https://links.oriz.in/search-index.json) once per 24h, caches in `GM_setValue`. On fetch failure, falls back to stale cache. While the cache is fresh, SERP loads make no fetch; with no cache and failing fetches, it retries on every load.
 
-The JSON is a flat list produced by the [`chirag127/links-site`](https://github.com/chirag127/links-site) Astro build. Includes: `name`, `url`, `tier`, `review`, `why`, `stack_match`, `slug`, `category`.
+The JSON is a flat list produced by the [`chirag127/links-site`](https://github.com/chirag127/links-site) Astro build. Includes: `name`, `url`, `tier`, `review`, `why`, `stack_match`, `slug`, `category` (`category` and `url` are not read by the tooltip; `url` hosts are used for matching).
 
 ## Design
 
@@ -59,8 +57,8 @@ The JSON is a flat list produced by the [`chirag127/links-site`](https://github.
 
 - Companion site: [links.oriz.in](https://links.oriz.in)
 - Repo: [`chirag127/links-site`](https://github.com/chirag127/links-site)
-- Rules: [`develop-userscripts` skill](https://knowledge.oriz.in/rules/development/userscript-author-handle.html), [`userscript-prototype-via-tweeks` pattern](https://knowledge.oriz.in/decisions/apps/userscript-prototype-via-tweeks.html)
+- Rules: [`userscript-author-handle` rule](https://knowledge.oriz.in/rules/development/userscript-author-handle.html) ([GUESS] link not verified), [`userscript-prototype-via-tweeks` pattern](https://knowledge.oriz.in/decisions/apps/userscript-prototype-via-tweeks.html)
 
 ## License
 
-MIT — [`chirag127/userscripts`](https://github.com/chirag127/userscripts) monorepo license.
+MIT — see [`LICENSE`](LICENSE).

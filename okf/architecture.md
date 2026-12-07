@@ -9,7 +9,7 @@ generated: {by: claude-code, at: 2026-12-07}
 
 One file: `serp-oriz-highlight.user.js`, wrapped in an IIFE.
 
-1. Startup waits 250 ms after DOMContentLoaded, or right away if the page is already loaded.
+1. Startup waits 250 ms: after DOMContentLoaded, or from script start if the page is already `interactive`/`complete`.
 2. `currentAdapter()` picks an adapter by `location.hostname`. If none matches, the script stops.
 3. `getList()` reads the cache (`oriz_links_cache_v1`, timestamp `oriz_links_cache_ts`). If it is newer than 24h, it is used.
    Otherwise `fetchList()` GETs `https://links.oriz.in/search-index.json` (8 s timeout). On failure it uses the stale cache, or an empty list.
@@ -18,5 +18,5 @@ One file: `serp-oriz-highlight.user.js`, wrapped in an IIFE.
 6. A `MutationObserver` on `document.body` rescans for rows that load later. `data-oriz-scanned` and `data-oriz-marked` stop it from doing the same row twice.
 
 GM API: it uses `GM_*` when present, otherwise `GM.*`.
-Tooltip fields: `name`, `tier`, `review` or `why`, `stack_match`, `slug`. Text is passed through `escapeHtml`.
-[GUESS] `tier` is put into the HTML without escaping, so it relies on trusted data.
+Tooltip fields: `name`, `tier`, `review` or `why`, `stack_match`, `slug`. `name`, `review`/`why` and `slug` pass through `escapeHtml`; `slug` is not URL-encoded (no `encodeURIComponent`) in the href.
+[VERIFIED] `tier` is put into the HTML without escaping, so it relies on trusted data.
