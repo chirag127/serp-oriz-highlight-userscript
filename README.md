@@ -2,12 +2,11 @@
 
 # SERP: highlight oriz-recommended sites
 
-Adds a small gold star next to search results when the site appears in [links.oriz.in](https://links.oriz.in) — the curated 2026 dev-sites directory. Hover the star for why we picked it, its tier, and whether it matches our stack.
+Adds a small gold star next to search results when the site appears in the curated links directory at [oriz.in/links](https://oriz.in/links/). Hover the star to see why the site was picked, its tier, and whether it matches our stack.
 
 ## Install
 
-- Direct raw: open [`serp-oriz-highlight.user.js` (raw)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js) with Tampermonkey / Violentmonkey / ScriptCat installed
-
+- Direct raw: open [`serp-oriz-highlight.user.js` (raw)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js) with Tampermonkey, Violentmonkey or ScriptCat installed.
 - Badge: [![Install](https://img.shields.io/badge/install-userscript-blue)](https://raw.githubusercontent.com/chirag127/serp-oriz-highlight-userscript/main/serp-oriz-highlight.user.js)
 
 ## Run and test
@@ -32,33 +31,29 @@ Constants at the top of the script: `DATA_URL`, `CACHE_KEY` (`oriz_links_cache_v
 | DuckDuckGo | `duckduckgo.com/*` | `article[data-testid="result"]`, `li[data-layout="organic"]` |
 | Bing | `www.bing.com/search*` | `li.b_algo` |
 
-Adding another engine is one entry in the `ADAPTERS` array — see the source. PRs welcome.
+Adding another engine is one entry in the `ADAPTERS` array. See the source. PRs welcome.
 
 ## Data source
 
-Fetches [`https://links.oriz.in/search-index.json`](https://links.oriz.in/search-index.json) once per 24h, caches in `GM_setValue`. On fetch failure, falls back to stale cache. While the cache is fresh, SERP loads make no fetch; with no cache and failing fetches, it retries on every load.
+Fetches `https://oriz.in/links/search-index.json` once per 24h and caches it with `GM_setValue`. On fetch failure it falls back to the stale cache. While the cache is fresh, search pages make no request. With no cache and failing fetches, it retries on every load.
 
-The JSON is a flat list produced by the [`chirag127/links-site`](https://github.com/chirag127/links-site) Astro build. Includes: `name`, `url`, `tier`, `review`, `why`, `stack_match`, `slug`, `category` (`category` and `url` are not read by the tooltip; `url` hosts are used for matching).
+Expected format: a flat JSON array of items with `name`, `url`, `tier`, `review`, `why`, `stack_match`, `slug` and `category`. The `url` host is used for matching. `category` and `url` are not shown in the tooltip.
+
+Status (checked 2026-12-10): the old `links.oriz.in` subdomain no longer resolves, and the directory moved to `oriz.in/links/`. That page is still a placeholder, and `oriz.in/links/search-index.json` is not published yet. Until it is, the script shows no stars.
 
 ## Design
 
-- Palette matches `links.oriz.in` — navy `#0a1929` tooltip on gold `#ffb700` accent, blush `#ff8a95` tier chip
-- Star is 14px, non-intrusive, appended to the result-title anchor
-- Tooltip is z-index max, positioned below the anchor
-- No React, no dependencies, no build step — pure userscript
+- Gold `#ffb700` star and accent, navy `#0a1929` tooltip, blush `#ff8a95` tier chip.
+- The star is 14px, non-intrusive, and appended to the result-title anchor.
+- The tooltip uses the maximum z-index and sits below the anchor.
+- No dependencies and no build step: a plain userscript.
 
 ## Privacy
 
-- One HTTP GET per 24h to `links.oriz.in`
-- Zero analytics, zero telemetry, zero third-party
-- `@connect links.oriz.in` in the metadata block (Tampermonkey enforces)
-
-## Cross-refs
-
-- Companion site: [links.oriz.in](https://links.oriz.in)
-- Repo: [`chirag127/links-site`](https://github.com/chirag127/links-site)
-- Rules: [`userscript-author-handle` rule](https://knowledge.oriz.in/rules/development/userscript-author-handle.html) ([GUESS] link not verified), [`userscript-prototype-via-tweeks` pattern](https://knowledge.oriz.in/decisions/apps/userscript-prototype-via-tweeks.html)
+- One HTTP GET per 24h to `oriz.in`.
+- No analytics, no telemetry, no third parties.
+- `@connect oriz.in` in the metadata block (Tampermonkey enforces it).
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).

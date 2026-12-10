@@ -12,7 +12,7 @@ One file: `serp-oriz-highlight.user.js`, wrapped in an IIFE.
 1. Startup waits 250 ms: after DOMContentLoaded, or from script start if the page is already `interactive`/`complete`.
 2. `currentAdapter()` picks an adapter by `location.hostname`. If none matches, the script stops.
 3. `getList()` reads the cache (`oriz_links_cache_v1`, timestamp `oriz_links_cache_ts`). If it is newer than 24h, it is used.
-   Otherwise `fetchList()` GETs `https://links.oriz.in/search-index.json` (8 s timeout). On failure it uses the stale cache, or an empty list.
+   Otherwise `fetchList()` GETs `https://oriz.in/links/search-index.json` (8 s timeout). On failure it uses the stale cache, or an empty list.
 4. `indexByHost()` builds a Map of hostname (no `www.`, lowercase) to the first item for that host.
 5. `scan()` walks adapter rows and gets the result URL. It matches the exact host first, then a suffix match (`a.b.com` matches `b.com`). It appends a star with a tooltip to the title anchor.
 6. A `MutationObserver` on `document.body` rescans for rows that load later. `data-oriz-scanned` and `data-oriz-marked` stop it from doing the same row twice.

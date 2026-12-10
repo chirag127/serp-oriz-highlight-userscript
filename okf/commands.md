@@ -23,4 +23,4 @@ SYNTAX_OK
 
 ## Manual test
 
-Install the script in Tampermonkey, Violentmonkey or ScriptCat. Search Google, DuckDuckGo or Bing for a site that is listed on links.oriz.in. Healthy result: a gold star next to the result title, with a tooltip when you hover it. Not run offline.
+Install the script in Tampermonkey, Violentmonkey or ScriptCat. Search Google, DuckDuckGo or Bing for a site that is listed on oriz.in/links. Healthy result: a gold star next to the result title, with a tooltip when you hover it. Not run offline.

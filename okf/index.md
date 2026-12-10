@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: serp-oriz-highlight knowledge
-description: Durable knowledge for the SERP userscript that stars links.oriz.in sites.
+description: Durable knowledge for the SERP userscript that stars sites from oriz.in/links.
 ---
 
 # serp-oriz-highlight knowledge

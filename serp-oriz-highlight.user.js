@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         SERP: highlight oriz-recommended sites
 // @namespace    https://github.com/chirag127/userscripts
-// @version      0.1.0
-// @description  Adds a small gold star to search-result rows on Google, DuckDuckGo, and Bing when the hostname appears in Chirag's curated 2026 links directory at links.oriz.in. Hover shows why the site is recommended, its tier (free/signup/freemium), and whether it matches our stack.
+// @version      0.1.1
+// @description  Adds a small gold star to search-result rows on Google, DuckDuckGo, and Bing when the hostname appears in Chirag's curated 2026 links directory at oriz.in/links. Hover shows why the site is recommended, its tier (free/signup/freemium), and whether it matches our stack.
 // @author       chirag127
 // @license      MIT
 // @homepageURL  https://github.com/chirag127/serp-oriz-highlight-userscript
@@ -21,14 +21,14 @@
 // @grant        GM.xmlHttpRequest
 // @grant        GM.getValue
 // @grant        GM.setValue
-// @connect      links.oriz.in
+// @connect      oriz.in
 // ==/UserScript==
 
 /* eslint-disable no-undef */
 (function () {
   'use strict';
 
-  const DATA_URL = 'https://links.oriz.in/search-index.json';
+  const DATA_URL = 'https://oriz.in/links/search-index.json';
   const CACHE_KEY = 'oriz_links_cache_v1';
   const CACHE_AGE_KEY = 'oriz_links_cache_ts';
   const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
@@ -228,7 +228,7 @@
       <strong>${escapeHtml(item.name || '')}</strong>${stack}<br>
       <div style="margin: 4px 0 6px;">${tier}${escapeHtml(review)}</div>
       <span class="oriz-source">
-        picked by chirag127 · <a href="https://links.oriz.in/site/${escapeHtml(item.slug || '')}" target="_blank" rel="noopener">links.oriz.in</a>
+        picked by chirag127 · <a href="https://oriz.in/links/site/${escapeHtml(item.slug || '')}" target="_blank" rel="noopener">oriz.in/links</a>
       </span>
     `;
   }
